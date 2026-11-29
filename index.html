@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Netra &amp; Sachin — Cinematic Wedding Invitation</title>
+  <title>Netra &amp; Sachin — Wedding Invitation</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700;900&family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Great+Vibes&family=Noto+Serif+Kannada:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -88,7 +88,6 @@
     .font-display { font-family: 'Cinzel Decorative', 'Noto Serif Kannada', serif; }
     .font-sans { font-family: 'Plus Jakarta Sans', 'Noto Serif Kannada', sans-serif; }
 
-    /* Cinematic Gold Shimmer Foil */
     @keyframes foilShimmer {
       0% { background-position: 0% 50%; }
       50% { background-position: 100% 50%; }
@@ -114,7 +113,6 @@
       filter: brightness(1.1);
     }
 
-    /* Cinematic Light Beams & Floating Golden Petals/Dust */
     .cinema-beams {
       position: fixed;
       inset: 0;
@@ -148,7 +146,6 @@
       z-index: 2;
     }
 
-    /* Slow Ken Burns Cinematic Zoom on Divine Artwork */
     @keyframes kenBurnsSlow {
       0% { transform: scale(1) translateY(0px); }
       50% { transform: scale(1.06) translateY(-10px); }
@@ -182,7 +179,6 @@
         linear-gradient(180deg, rgba(255, 251, 242, 0.65) 0%, rgba(255, 249, 232, 0.2) 48%, rgba(245, 225, 190, 0.9) 100%);
     }
 
-    /* Scroll Reveal Motion */
     .reveal {
       opacity: 0;
       transform: translateY(26px) scale(0.985);
@@ -193,7 +189,6 @@
       transform: translateY(0) scale(1);
     }
 
-    /* Luminous Glass-Parchment Cards */
     .ornate-card {
       position: relative;
       background: linear-gradient(150deg, rgba(255, 253, 248, 0.93) 0%, rgba(255, 246, 232, 0.84) 60%, rgba(246, 227, 194, 0.88) 100%);
@@ -221,7 +216,6 @@
       animation: bellSway 4.8s ease-in-out 1.1s infinite;
     }
 
-    /* Cinematic Curtain Opening */
     .curtain {
       position: fixed;
       inset: 0;
@@ -255,7 +249,6 @@
       box-shadow: 0 36px 85px rgba(0, 0, 0, 0.58), inset 0 0 0 6px rgba(226, 177, 68, 0.28);
     }
 
-    /* Top Bar */
     .topbar {
       position: fixed;
       top: 14px;
@@ -308,7 +301,6 @@
       user-select: none;
     }
 
-    /* Layout Helpers */
     .container {
       width: 100%;
       max-width: 920px;
@@ -397,31 +389,6 @@
       filter: brightness(1.06);
     }
 
-    /* External Music Link Pill */
-    .music-link-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      margin-top: 16px;
-      padding: 9px 20px;
-      border-radius: 999px;
-      border: 1.5px solid rgba(226, 177, 68, 0.8);
-      background: linear-gradient(145deg, rgba(255, 253, 248, 0.95), rgba(253, 240, 210, 0.9));
-      color: var(--primary);
-      font-family: 'Plus Jakarta Sans', 'Noto Serif Kannada', sans-serif;
-      font-size: 12.5px;
-      font-weight: 700;
-      text-decoration: none;
-      box-shadow: 0 10px 24px -10px rgba(61, 5, 16, 0.24);
-      transition: transform 0.2s ease, background 0.2s ease;
-    }
-
-    .music-link-pill:hover {
-      transform: translateY(-1px);
-      background: #FFF1CC;
-    }
-
-    /* Photo Space Slots */
     .photo-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
@@ -480,7 +447,6 @@
       outline: none;
     }
 
-    /* Countdown Grid */
     .countdown-box {
       max-width: 540px;
       margin: 24px auto 0;
@@ -522,7 +488,6 @@
       margin-top: 3px;
     }
 
-    /* Events & Venue */
     .events-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
@@ -530,7 +495,6 @@
       margin-top: 32px;
     }
 
-    /* Form Controls */
     .field-label {
       display: block;
       font-family: 'Plus Jakarta Sans', 'Noto Serif Kannada', sans-serif;
@@ -725,18 +689,6 @@
 
       <div class="font-script theme-text" data-i18n="coupleNames" style="font-size: clamp(54px, 10vw, 92px); line-height: 1.15; margin-top: 8px;">
         Netra &amp; Sachin
-      </div>
-
-      <!-- External Music Link (Opens Outside) -->
-      <div>
-        <a id="externalMusicAnchor" href="https://youtu.be/onBUCFbLYLc?si=H8okOmt80rgQziCj" target="_blank" rel="noopener noreferrer" class="music-link-pill" data-i18n="externalMusicBtn">
-          Listen to Wedding Music Outside ↗
-        </a>
-        <div style="margin-top: 6px;">
-          <button onclick="setCustomMusicUrl()" style="background: none; border: none; font-family: 'Plus Jakarta Sans', 'Noto Serif Kannada', sans-serif; font-size: 11px; color: var(--muted); text-decoration: underline; cursor: pointer;" data-i18n="changeMusicUrlBtn">
-            Change external music link
-          </button>
-        </div>
       </div>
 
       <!-- Countdown -->
@@ -1007,21 +959,18 @@
       <p style="font-size: 19px; margin: 0;">
         <span data-i18n="withLoveFooter">With love,</span> <strong class="theme-text" data-i18n="netraFamilyFooter">Netra &amp; Family</strong>
       </p>
-      <p style="margin: 10px 0 0;">
-        <a id="footerMusicAnchor" href="https://youtu.be/onBUCFbLYLc?si=H8okOmt80rgQziCj" target="_blank" rel="noopener noreferrer" style="font-family: 'Plus Jakarta Sans', 'Noto Serif Kannada', sans-serif; font-size: 12.5px; font-weight: 700; color: #8C6014; text-decoration: underline;" data-i18n="externalMusicBtn">
-          Listen to Wedding Music Outside ↗
-        </a>
-      </p>
       <p class="font-sans" style="font-size: 12px; margin: 6px 0 0;">
         Sri Siddeshwara Kalyana Mantapa • Ranebennur, Karnataka
       </p>
     </footer>
   </section>
 
+  <!-- NON-STOP LOOPING BACKGROUND MUSIC (Plays Continuously Without Stopping) -->
+  <audio id="nonStopBgMusic" src="Wedding Invitation Video Kannada_2.mp3" autoplay loop playsinline webkit-playsinline preload="auto"></audio>
+
   <script>
     const RECIPIENT_NAME = 'Netra';
     const WA_TARGET_PHONE = '918867681608';
-    const DEFAULT_EXTERNAL_MUSIC_URL = 'https://youtu.be/onBUCFbLYLc?si=H8okOmt80rgQziCj';
 
     const I18N = {
       en: {
@@ -1031,8 +980,6 @@
         saveTheDate: 'Save the Date',
         celebrationOf: 'For the Wedding Celebration of',
         coupleNames: 'Netra & Sachin',
-        externalMusicBtn: 'Listen to Wedding Music Outside ↗',
-        changeMusicUrlBtn: 'Change external music link',
         countdownTitle: 'Countdown to Muhurtham • 13th December, 12:30 PM',
         daysLabel: 'Days',
         hoursLabel: 'Hours',
@@ -1087,8 +1034,6 @@
         saveTheDate: 'ಶುಭ ವಿವಾಹ ಆಮಂತ್ರಣ',
         celebrationOf: 'ಮಂಗಳ ಶುಭ ಸಮಾರಂಭ',
         coupleNames: 'ನೇತ್ರಾ & ಸಚಿನ್',
-        externalMusicBtn: 'ಹೊರಗಿನ ಲಿಂಕ್‌ನಲ್ಲಿ ಮದುವೆ ಸಂಗೀತ ಕೇಳಿ ↗',
-        changeMusicUrlBtn: 'ಸಂಗೀತ ಲಿಂಕ್ ಬದಲಾಯಿಸಿ',
         countdownTitle: 'ಮುಹೂರ್ತಕ್ಕೆ ಕ್ಷಣಗಣನೆ • ಡಿಸೆಂಬರ್ 13, ಮಧ್ಯಾಹ್ನ 12:30',
         daysLabel: 'ದಿನಗಳು',
         hoursLabel: 'ಗಂಟೆಗಳು',
@@ -1170,39 +1115,56 @@
       });
     }
 
+    // Continuous Non-Stop Loop Background Music
+    const bgLoopAudio = document.getElementById('nonStopBgMusic');
+    bgLoopAudio.loop = true;
+    bgLoopAudio.volume = 0.88;
+
+    function forceNonStopLoopPlay() {
+      bgLoopAudio.loop = true;
+      const p = bgLoopAudio.play();
+      if (p && typeof p.catch === 'function') {
+        p.catch(() => {});
+      }
+    }
+
+    bgLoopAudio.addEventListener('ended', () => {
+      bgLoopAudio.currentTime = 0;
+      forceNonStopLoopPlay();
+    });
+
+    bgLoopAudio.addEventListener('pause', () => {
+      if (!document.hidden) {
+        setTimeout(forceNonStopLoopPlay, 150);
+      }
+    });
+
+    document.addEventListener('visibilitychange', () => {
+      if (!document.hidden) {
+        forceNonStopLoopPlay();
+      }
+    });
+
+    setInterval(() => {
+      if (bgLoopAudio.paused && !document.hidden) {
+        forceNonStopLoopPlay();
+      }
+    }, 1200);
+
     function openWithLanguage(lang) {
       setLanguage(lang);
       document.getElementById('welcomeCurtain').classList.add('hidden');
+      forceNonStopLoopPlay();
     }
+
+    window.addEventListener('DOMContentLoaded', forceNonStopLoopPlay);
+    document.addEventListener('pointerdown', forceNonStopLoopPlay, { passive: true });
+    document.addEventListener('keydown', forceNonStopLoopPlay, { passive: true });
 
     function toggleBlend() {
       const isVivid = document.body.classList.toggle('blend-vivid');
       document.getElementById('blendBtn').textContent = isVivid ? 'Art Blend: Vivid' : 'Art Blend: Soft';
     }
-
-    // External Music Link Management
-    function applyMusicUrl(url) {
-      const cleanUrl = (url || '').trim() || DEFAULT_EXTERNAL_MUSIC_URL;
-      document.getElementById('externalMusicAnchor').href = cleanUrl;
-      document.getElementById('footerMusicAnchor').href = cleanUrl;
-      localStorage.setItem('netra_sachin_ext_music_url', cleanUrl);
-    }
-
-    function setCustomMusicUrl() {
-      const current = document.getElementById('externalMusicAnchor').href;
-      const next = prompt(
-        currentLang === 'kn'
-          ? 'ಹೊರಗಿನ ಸಂಗೀತ ಲಿಂಕ್ (YouTube / Spotify / Drive MP3 URL) ನಮೂದಿಸಿ:'
-          : 'Enter your external music link (YouTube / Spotify / Drive MP3 URL):',
-        current
-      );
-      if (next && next.trim()) {
-        applyMusicUrl(next.trim());
-      }
-    }
-
-    const savedMusicUrl = localStorage.getItem('netra_sachin_ext_music_url');
-    if (savedMusicUrl) applyMusicUrl(savedMusicUrl);
 
     function previewPhoto(event, slotId, imgId) {
       const file = event.target.files[0];
@@ -1263,14 +1225,12 @@
     }
 
     function shareInviteLink() {
-      const musicUrl = document.getElementById('externalMusicAnchor').href;
       const msg =
         `${RECIPIENT_NAME} & Sachin Wedding Invitation\n` +
         'Reception: 12th December, Saturday (7:30 PM onwards)\n' +
         'Wedding: 13th December, Sunday (12:30 PM – Muhurtham)\n' +
         'Venue: Sri Siddeshwara Kalyana Mantapa, Ranebennur, Karnataka\n' +
-        'Map: https://maps.app.goo.gl/imAc57pK9dMQYaoe9\n' +
-        'Music: ' + musicUrl;
+        'Map: https://maps.app.goo.gl/imAc57pK9dMQYaoe9';
       if (navigator.share) {
         navigator.share({ title: `${RECIPIENT_NAME} & Sachin Wedding Invitation`, text: msg });
       } else {
@@ -1278,7 +1238,7 @@
       }
     }
 
-    const STORAGE_KEY = 'netra_sachin_blessings_v11';
+    const STORAGE_KEY = 'netra_sachin_blessings_v12';
     const initialBlessings = [
       {
         name: 'Family & Well-Wishers',
@@ -1372,7 +1332,6 @@
 
     renderBlessings();
 
-    // Cinematic Scroll Reveal
     const observer = new IntersectionObserver((entries) => {
       entries.forEach(entry => {
         if (entry.isIntersecting) {
@@ -1383,7 +1342,6 @@
 
     document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
 
-    // Cinematic Floating Golden Petals & Light Motes Canvas
     (function initCinemaParticles() {
       const canvas = document.getElementById('cinemaParticles');
       const ctx = canvas.getContext('2d');
