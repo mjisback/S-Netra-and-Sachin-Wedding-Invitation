@@ -512,14 +512,14 @@
       gap: 10px;
     }
 
-    /* Cross-Device Uniform Background Music Bar */
+    /* Background Music Bar for Attached Track Only */
     .music-bar {
       position: fixed;
       bottom: 14px;
       left: 50%;
       transform: translateX(-50%);
       z-index: 45;
-      width: min(95%, 560px);
+      width: min(95%, 540px);
       background: linear-gradient(135deg, var(--primary-dark) 0%, #24050B 100%);
       backdrop-filter: blur(12px);
       border: 1.5px solid rgba(212, 163, 56, 0.78);
@@ -533,7 +533,7 @@
     .music-btn {
       border: none;
       border-radius: 999px;
-      padding: 6px 13px;
+      padding: 6px 14px;
       font-size: 12px;
       font-weight: 700;
       cursor: pointer;
@@ -788,7 +788,7 @@
           <div class="photo-placeholder">
             <div style="font-size: 24px; color: #8C6014; font-weight: 700;">+</div>
             <div class="font-sans" style="font-size: 12.5px; font-weight: 700; color: var(--primary); margin-top: 4px;" data-i18n="photoSlot4Title">Photo Space 04</div>
-            <div class="font-sans" style="font-size: 11px; color: var(--muted); margin-top: 2px;" data-i18n="addPhotoHint">Click to add photo</div>
+            <div class="font-sans" style="font-size: 11px; color: var(--muted); margin: 2px;" data-i18n="addPhotoHint">Click to add photo</div>
           </div>
           <input type="file" accept="image/*" style="display: none;" onchange="previewPhoto(event, 'slot4', 'img4')" />
           <input type="text" class="photo-caption-input" placeholder="Caption / Moment 4" onclick="event.stopPropagation()" />
@@ -956,26 +956,20 @@
     </footer>
   </section>
 
-  <!-- UNIFORM CROSS-DEVICE BACKGROUND MUSIC BAR (Same Sound on System, Mobile, Android & iPhone) -->
+  <!-- BACKGROUND MUSIC BAR (Only Attached Wedding Invitation Video Kannada.mp3) -->
   <div class="music-bar">
     <div style="display: flex; align-items: center; justify-content: space-between; gap: 10px;">
       <div style="min-width: 0; flex: 1;">
         <div style="font-size: 12.5px; font-weight: 700; color: var(--accent-light); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">
-          Wedding Melody • Netra
+          Wedding Invitation Video Kannada.mp3
         </div>
         <div id="musicStatus" style="font-size: 11px; color: rgba(255, 253, 248, 0.85); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">
-          Ready • Same music across all devices
+          Attached music • Plays in background
         </div>
       </div>
-      <div style="display: flex; align-items: center; gap: 6px;">
-        <button id="musicToggleBtn" onclick="toggleUniformMusic()" class="music-btn">Play Music</button>
-        <label class="music-btn" style="background: rgba(255,255,255,0.14); color: var(--accent-light); border: 1px solid rgba(212,163,56,0.55); cursor: pointer;">
-          MP3/WAV
-          <input type="file" accept="audio/*" style="display: none;" onchange="loadUniformAudioFile(event)" />
-        </label>
-      </div>
+      <button id="musicToggleBtn" onclick="toggleAttachedMusic()" class="music-btn">Play Music</button>
     </div>
-    <audio id="uniformAudioEl" loop playsinline webkit-playsinline preload="auto"></audio>
+    <audio id="attachedMusicPlayer" src="Wedding Invitation Video Kannada.mp3" loop playsinline webkit-playsinline preload="auto"></audio>
   </div>
 
   <script>
@@ -1129,7 +1123,7 @@
       setLanguage(lang);
       document.getElementById('welcomeCurtain').classList.add('hidden');
       if (playAudio) {
-        startUniformMusic();
+        startAttachedMusic();
       }
     }
 
@@ -1211,7 +1205,7 @@
       }
     }
 
-    const STORAGE_KEY = 'netra_sachin_blessings_v8';
+    const STORAGE_KEY = 'netra_sachin_blessings_v9';
     const initialBlessings = [
       {
         name: 'Family & Well-Wishers',
@@ -1305,112 +1299,48 @@
 
     renderBlessings();
 
-    // Deterministic, Cross-Device Identical Wedding Melody
-    // Uses a fixed WAV buffer so Desktop, Mobile, Android, and iPhone play the exact same audio waveform
-    let uniformAudioEl = document.getElementById('uniformAudioEl');
-    let hasLoadedCustomFile = false;
-    let isUniformPlaying = false;
+    // Only Attached Music ("Wedding Invitation Video Kannada.mp3") in Background
+    const bgAudio = document.getElementById('attachedMusicPlayer');
+    bgAudio.volume = 0.85;
+    let isBgPlaying = false;
 
-    function buildDeterministicWavUrl() {
-      const sampleRate = 22050;
-      const notes = [
-        { freq: 293.66, start: 0.00, dur: 0.60 }, // D4
-        { freq: 329.63, start: 0.62, dur: 0.60 }, // E4
-        { freq: 392.00, start: 1.24, dur: 0.80 }, // G4
-        { freq: 440.00, start: 2.06, dur: 0.60 }, // A4
-        { freq: 493.88, start: 2.68, dur: 0.60 }, // B4
-        { freq: 440.00, start: 3.30, dur: 0.60 }, // A4
-        { freq: 392.00, start: 3.92, dur: 0.60 }, // G4
-        { freq: 329.63, start: 4.54, dur: 0.90 }  // E4
-      ];
-      const loopDuration = 5.5;
-      const numSamples = Math.floor(sampleRate * loopDuration);
-      const pcm = new Float32Array(numSamples);
-
-      for (const n of notes) {
-        const startIdx = Math.floor(n.start * sampleRate);
-        const endIdx = Math.min(numSamples, Math.floor((n.start + n.dur) * sampleRate));
-        for (let i = startIdx; i < endIdx; i++) {
-          const t = (i - startIdx) / sampleRate;
-          const attack = Math.min(1, t / 0.04);
-          const release = Math.max(0, 1 - (t / n.dur));
-          const env = attack * release * 0.24;
-          const wave =
-            0.72 * Math.sin(2 * Math.PI * n.freq * t) +
-            0.28 * Math.sin(2 * Math.PI * (n.freq * 2) * t);
-          pcm[i] = Math.max(-1, Math.min(1, pcm[i] + wave * env));
-        }
-      }
-
-      const wavBuffer = new ArrayBuffer(44 + numSamples * 2);
-      const view = new DataView(wavBuffer);
-      const writeStr = (off, str) => {
-        for (let i = 0; i < str.length; i++) view.setUint8(off + i, str.charCodeAt(i));
-      };
-      writeStr(0, 'RIFF');
-      view.setUint32(4, 36 + numSamples * 2, true);
-      writeStr(8, 'WAVE');
-      writeStr(12, 'fmt ');
-      view.setUint32(16, 16, true);
-      view.setUint16(20, 1, true);
-      view.setUint16(22, 1, true);
-      view.setUint32(24, sampleRate, true);
-      view.setUint32(28, sampleRate * 2, true);
-      view.setUint16(32, 2, true);
-      view.setUint16(34, 16, true);
-      writeStr(36, 'data');
-      view.setUint32(40, numSamples * 2, true);
-
-      let offset = 44;
-      for (let i = 0; i < numSamples; i++) {
-        const s = Math.max(-1, Math.min(1, pcm[i]));
-        view.setInt16(offset, s < 0 ? s * 0x8000 : s * 0x7FFF, true);
-        offset += 2;
-      }
-
-      return URL.createObjectURL(new Blob([wavBuffer], { type: 'audio/wav' }));
+    function startAttachedMusic() {
+      bgAudio.play().then(() => {
+        isBgPlaying = true;
+        updateMusicStatus('Playing in background');
+      }).catch(() => {
+        isBgPlaying = false;
+        updateMusicStatus('Tap Play Music to start');
+      });
     }
 
-    uniformAudioEl.src = buildDeterministicWavUrl();
-    uniformAudioEl.volume = 0.85;
-
-    function loadUniformAudioFile(e) {
-      const file = e.target.files[0];
-      if (!file) return;
-      uniformAudioEl.src = URL.createObjectURL(file);
-      uniformAudioEl.volume = 0.85;
-      hasLoadedCustomFile = true;
-      uniformAudioEl.play().then(() => {
-        isUniformPlaying = true;
-        updateUniformMusicUI('Playing same audio in background');
-      }).catch(() => {});
+    function pauseAttachedMusic() {
+      bgAudio.pause();
+      isBgPlaying = false;
+      updateMusicStatus('Paused');
     }
 
-    function startUniformMusic() {
-      uniformAudioEl.play().then(() => {
-        isUniformPlaying = true;
-        updateUniformMusicUI(hasLoadedCustomFile ? 'Playing selected audio in background' : 'Playing identical melody in background');
-      }).catch(() => {});
-    }
-
-    function stopUniformMusic() {
-      uniformAudioEl.pause();
-      isUniformPlaying = false;
-      updateUniformMusicUI('Paused • Tap Play Music');
-    }
-
-    function toggleUniformMusic() {
-      if (isUniformPlaying) {
-        stopUniformMusic();
+    function toggleAttachedMusic() {
+      if (isBgPlaying) {
+        pauseAttachedMusic();
       } else {
-        startUniformMusic();
+        startAttachedMusic();
       }
     }
 
-    function updateUniformMusicUI(msg) {
-      document.getElementById('musicStatus').textContent = msg;
-      document.getElementById('musicToggleBtn').textContent = isUniformPlaying ? 'Mute Music' : 'Play Music';
+    function updateMusicStatus(text) {
+      document.getElementById('musicStatus').textContent = text;
+      document.getElementById('musicToggleBtn').textContent = isBgPlaying ? 'Mute Music' : 'Play Music';
     }
+
+    bgAudio.addEventListener('play', () => {
+      isBgPlaying = true;
+      updateMusicStatus('Playing in background');
+    });
+    bgAudio.addEventListener('pause', () => {
+      isBgPlaying = false;
+      updateMusicStatus('Paused');
+    });
   </script>
 </body>
 </html>
