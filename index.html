@@ -1127,7 +1127,7 @@
         </p>
 
         <div class="action-stack" style="margin-top: 22px; display: flex; flex-wrap: wrap; justify-content: center; gap: 12px;">
-          <a href="https://maps.app.goo.gl/3ibXeQvV1k9wC3o4A" target="_blank" rel="noopener noreferrer" class="btn-primary theme-bg" data-i18n="openMapsBtn">
+          <a href="https://www.google.com/maps/place/Shri+Siddeswar+Samudaya+Bhavan+Ranebennur/@14.6203355,75.6194483,17z/data=!3m1!4b1!4m6!3m5!1s0x3bb97d6c9621af7b:0x5607244f73080b44!8m2!3d14.6203355!4d75.6194483!16s%2Fg%2F11qqsn2mbh?entry=ttu&g_ep=EgoyMDI2MTEyMy4wIKXMDSoASAFQAw%3D%3D" target="_blank" rel="noopener noreferrer" class="btn-primary theme-bg" data-i18n="openMapsBtn">
             Open Google Maps
           </a>
           <button id="copyAddrBtn" onclick="copyVenueAddress()" class="btn-outline" data-i18n="copyAddrBtn">
@@ -1419,7 +1419,7 @@
         'DTEND;TZID=Asia/Kolkata:' + dtEnd,
         'SUMMARY:' + summary,
         'LOCATION:Sri Siddeshwara Kalyana Mantapa, Ranebennur, Karnataka',
-        `DESCRIPTION:With the blessings of our families — ${RECIPIENT_NAME} & Sachin. Map: https://maps.app.goo.gl/3ibXeQvV1k9wC3o4A`,
+        `DESCRIPTION:With the blessings of our families — ${RECIPIENT_NAME} & Sachin. Map: https://www.google.com/maps/place/Shri+Siddeswar+Samudaya+Bhavan+Ranebennur/@14.6203355,75.6194483,17z/data=!3m1!4b1!4m6!3m5!1s0x3bb97d6c9621af7b:0x5607244f73080b44!8m2!3d14.6203355!4d75.6194483!16s%2Fg%2F11qqsn2mbh?entry=ttu&g_ep=EgoyMDI2MTEyMy4wIKXMDSoASAFQAw%3D%3D`,
         'END:VEVENT',
         'END:VCALENDAR'
       ].join('\r\n');
@@ -1431,7 +1431,7 @@
     }
 
     function copyVenueAddress() {
-      const text = 'Sri Siddeshwara Kalyana Mantapa, Ranebennur, Karnataka | https://maps.app.goo.gl/3ibXeQvV1k9wC3o4A';
+      const text = 'Sri Siddeshwara Kalyana Mantapa, Ranebennur, Karnataka | https://www.google.com/maps/place/Shri+Siddeswar+Samudaya+Bhavan+Ranebennur/@14.6203355,75.6194483,17z/data=!3m1!4b1!4m6!3m5!1s0x3bb97d6c9621af7b:0x5607244f73080b44!8m2!3d14.6203355!4d75.6194483!16s%2Fg%2F11qqsn2mbh?entry=ttu&g_ep=EgoyMDI2MTEyMy4wIKXMDSoASAFQAw%3D%3D';
       navigator.clipboard?.writeText(text);
       const btn = document.getElementById('copyAddrBtn');
       const prev = btn.textContent;
@@ -1445,7 +1445,7 @@
         'Reception: 12th December, Saturday (7:30 PM onwards)\n' +
         'Wedding: 13th December, Sunday (12:30 PM – Muhurtham)\n' +
         'Venue: Sri Siddeshwara Kalyana Mantapa, Ranebennur, Karnataka\n' +
-        'Map: https://maps.app.goo.gl/3ibXeQvV1k9wC3o4A';
+        'Map: https://www.google.com/maps/place/Shri+Siddeswar+Samudaya+Bhavan+Ranebennur/@14.6203355,75.6194483,17z/data=!3m1!4b1!4m6!3m5!1s0x3bb97d6c9621af7b:0x5607244f73080b44!8m2!3d14.6203355!4d75.6194483!16s%2Fg%2F11qqsn2mbh?entry=ttu&g_ep=EgoyMDI2MTEyMy4wIKXMDSoASAFQAw%3D%3D';
       if (navigator.share) {
         navigator.share({ title: `${RECIPIENT_NAME} & Sachin Wedding Invitation`, text: msg });
       } else {
